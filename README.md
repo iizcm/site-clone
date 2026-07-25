@@ -6,7 +6,7 @@ version: 1.0.0
 author: Community (Community-maintained)
 license: MIT
 platforms: [all]
-# Site Clone - Skill
+---
 
 <div align="center">
 
@@ -15,6 +15,10 @@ platforms: [all]
 [![Category: Web](https://img.shields.io/badge/category-web-purple?style=for-the-badge&logo=wix&logoColor=white)](#)
 
 </div>
+
+---
+
+## What is it?
 
 Site Clone lets you reproduce any public website as an HTML file with matching structure, layout, and styles. It works by loading the target page in a headless browser, extracting the DOM tree, capturing computed CSS rules and external assets, then assembling a self-contained HTML copy.
 
