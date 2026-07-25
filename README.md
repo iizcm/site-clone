@@ -10,13 +10,36 @@ platforms: [all]
 
 <div align="center">
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![Universal AI Agent Skill](https://img.shields.io/badge/universal-AI_agent_skill-orange?style=for-the-badge&logo=artillery&logoColor=white)](#)
-[![Category: Web](https://img.shields.io/badge/category-web-purple?style=for-the-badge&logo=wix&logoColor=white)](#)
+# 🌐 Site Clone - Skill
+
+**Replicate any public website into a faithful HTML/CSS replica using browser scraping and CSS extraction.**
 
 </div>
 
 ---
+
+<table>
+  <tr><th>Field</th><th>Value</th></tr>
+  <tr><td><strong>Name</strong></td><td><code>site-clone-skill</code></td></tr>
+  <tr><td><strong>Description</strong></td><td>Clone any public website into a faithful HTML/CSS replica using browser scraping and CSS extraction. Triggered by 'copy website X', 'buat clone X', 'replika website'.</td></tr>
+  <tr><td><strong>Tags</strong></td><td><code>web-cloning</code> <code>html</code> <code>css</code> <code>scraping</code> <code>frontend</code></td></tr>
+  <tr><td><strong>Version</strong></td><td>1.0.0</td></tr>
+  <tr><td><strong>Author</strong></td><td>Community (Community-maintained)</td></tr>
+  <tr><td><strong>License</strong></td><td>MIT</td></tr>
+  <tr><td><strong>Platforms</strong></td><td>All</td></tr>
+</table>
+
+---
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+[![Universal AI Agent Skill](https://img.shields.io/badge/Universal-AI_Agent_skill-orange)](#)
+[![Category: Web](https://img.shields.io/badge/Category-Web-purple)](#)
+
+---
+
+## Demo Preview
+
+![Demo Preview](assets/demo-preview.png)
 
 ## What is it?
 
