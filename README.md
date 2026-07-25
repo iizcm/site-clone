@@ -1,214 +1,204 @@
-<!-- 
-  .██╗ ██████╗  ██║  ██╔═══██╗██╔════╝  ██╔═══██╗██╔══██╗
-  ██║  ██╔══██╗██████╗██║   ██║██║       ██║   ██║███████║
-  ██║  ██║   ██║╔═══╝╚██╗ ██╔╝╚══██╗     ██║   ██║██╔══██║
-  ██║  ╚██████╔╝██║    ╚████╔╝    ██║     ╚██████╔╝██║  ██║
-  ╚═╝   ╚═════╝ ╚═╝     ╚═══╝     ╚═╝      ╚═════╝ ╚═╝  ╚═╝
-  
-  HERMES AGENT SKILL • Web Cloning Toolkit • Bilingual EN/ID
-  
-  MIT License • Community-Maintained • @iizcm/site-clone
--->
-
-# 🌐 Site Clone
-
-> **Replicate any public website into a faithful HTML/CSS replica.**  
-> *Kloning website publik ke replika HTML/CSS yang setia.*
-
 ---
+name: site-clone-skill
+description: "Clone any public website into a faithful HTML/CSS replica using browser scraping, CSS extraction, and visual analysis. Triggered by 'copy website X', 'buat clone X', 'replika website'."
+tags: [web-cloning, html, css, scraping, frontend]
+version: 1.0.0
+author: Community (Community-maintained)
+license: MIT
+platforms: [all]
+# Site Clone - Skill
 
 <div align="center">
 
-```
- ╔══════════════════════════════════════════════════════════════╗
- ║                                                              ║
- ║  ██████╗ ██╗██████╗ ██╗      ██████╗  ██████╗ ██████╗ ██╗   ██╗  ║
- ║  ██╔══██╗██║██╔══██╗██║     ██╔════╝ ██╔═══██╗██╔══██╗██║   ██║  ║
- ║  ██████╔╝██║██████╔╝██║     ██║  ███╗██║   ██║██████╔╝██║   ██║  ║
- ║  ██╔═══╝ ██║██╔══██╗██║     ██║   ██║██║   ██║██╔══██╗██║   ██║  ║
- ║  ██║     ██║██║  ██║███████╗╚██████╔╝╚██████╔╝██║  ██║╚██████╔╝  ║
- ║  ╚═╝     ╚═╝╚═╝  ╚═╝╚══════╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝ ╚═════╝   ║
- ║                                                              ║
- ╚══════════════════════════════════════════════════════════════╝
-```
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Bilingual](https://img.shields.io/badge/lang-EN%20%7C%20ID-green)](#)
-[![Hermes Agent](https://img.shields.io/badge/Hermes-Agent-skill-orange)](#)
-[![Playwright](https://img.shields.io/badge/browser-Playwright-purple)](#)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![Universal AI Agent Skill](https://img.shields.io/badge/universal-AI_agent_skill-orange?style=for-the-badge&logo=artillery&logoColor=white)](#)
+[![Category: Web](https://img.shields.io/badge/category-web-purple?style=for-the-badge&logo=wix&logoColor=white)](#)
 
 </div>
 
----
+Site Clone lets you reproduce any public website as an HTML file with matching structure, layout, and styles. It works by loading the target page in a headless browser, extracting the DOM tree, capturing computed CSS rules and external assets, then assembling a self-contained HTML copy.
 
-## What is it?
-
-Site Clone lets you reproduce any public website as an HTML file with matching structure, layout, and styles. It works by loading the target page in a headless browser (**Playwright**), extracting the DOM tree, capturing computed CSS rules and external assets, then assembling a self-contained HTML copy.
-
-**⚠️ Important:** This skill is for cloning sites **you own or have permission to replicate**. Do not use for phishing, scams, or unauthorized replication of copyrighted material.
-
----
-
-## How It Works
-
-```
-┌─────────────────┐
-│   Target URL     │  input: https://example.com
-└──────┬──────────┘
-       │
-       ▼
-┌─────────────────┐
-│ Headless Browser │  Playwright (Chromium)
-│   Scraping       │  waitUntil: networkidle + scroll
-└──────┬──────────┘
-       │
-       ├─▶ Extract DOM tree
-       ├── Extract computed CSS rules
-       ├─── Download images/fonts/assets
-       │
-       ▼
-┌─────────────────┐
-│   Output Files   │  index.html + assets/ folder
-└─────────────────┘
-```
-
-**Demo Preview:**
-
-![Demo Preview](assets/demo-preview.png)
+**Important note:** This skill is for cloning sites **you own or have permission to replicate**. Do not use for phishing, scams, or unauthorized replication of copyrighted material.
 
 ---
 
 ## 🇬🇧 English
 
-### Quick Start
+### How to use
 
-#### 1. Install dependencies
+#### 1. Basic command (in chat or CLI)
 
 ```bash
-npm install playwright-core
+node scrape_clone.js https://example.com
 ```
 
-#### 2. Run the clone
+Or trigger from Hermes Agent by saying:
+- *"Copy website https://example.com"*
+- *"Buat replika https://example.com"*
+
+#### 2. What gets generated
+
+The tool produces:
+- `index.html` — the full cloned page with all styles inlined
+- `assets/` — folder containing downloaded images, fonts, CSS files
+- `scrape_log.txt` — debug output showing what was extracted
+
+#### 3. Step-by-step example
+
+Let's clone a simple landing page:
+
+**Step 1:** Open your terminal and navigate to your project folder:
 
 ```bash
+cd /my-project-folder
+```
+
+**Step 2:** Run the clone script (if installed):
+
+```bash
+# First install dependencies
+npm install playwright-core
+
+# Then run the clone
 node scrape_clone.js https://example.com --output ./cloned-site
 ```
 
-Or trigger from Hermes Agent chat by saying:
-
-> *"Copy website https://example.com"*
-> *"Buat replika https://example.com"*
-
-#### 3. Inspect the output
+**Step 3:** Check the result:
 
 ```bash
 cd cloned-site
 ls -la
-# ├── index.html          — full page with inline styles
-# └── assets/             — downloaded images, fonts, CSS
-open index.html           # Open in your browser
+# You should see index.html + assets folder
 ```
 
-### Customization After Cloning
+**Step 4:** Open in browser:
 
-The generated HTML uses relative paths, so editing is straightforward:
+```bash
+open index.html    # Mac
+xdg-open index.html # Linux
+start index.html   # Windows
+```
 
-| What to change | Where to edit |
-|----------------|---------------|
-| Text content | Directly in `index.html` |
-| Images | Replace files in `assets/images/` |
-| Colors & fonts | Modify `<style>` section at top of `index.html` |
-| Layout sections | Add/remove `<section>` blocks in HTML |
+#### 4. Customization after cloning
 
-### Troubleshooting
+After cloning, the generated HTML uses relative paths. To customize:
+
+- Edit text content directly in `index.html`
+- Replace images in the `assets/` folder
+- Modify colors/fonts in the `<style>` section at the top
+- Add/remove sections as needed
+
+#### 5. Troubleshooting common issues
 
 | Problem | Solution |
 |---------|----------|
-| Blank/white page | Enable `waitUntil: "networkidle"` and scroll to load lazy content |
-| Missing images | Images are often loaded dynamically — download manually after inspection |
-| No CSS applied | Some sites use CSS-in-JS — extract rules via DevTools → Network tab |
-| Login required | Only clone **public pages** — skip auth-required sites |
-| Rate limited | Use `--delay 2000` to add delays between requests |
+| White/blank page | The site loads via JavaScript. Enable `waitUntil: "networkidle"` and scroll to load lazy content |
+| Missing images | Images are often loaded dynamically. Use browser screenshot to identify and manually download them |
+| CSS missing | Some sites use CSS-in-JS (styled-components). Extract from browser DevTools Network tab |
+| Login required | Skip sites that require authentication — clone only public pages |
+| Rate limited | Add delays between requests: `--delay 2000` (2 seconds between actions) |
 
-### Ethical Usage Checklist
+#### 6. Ethical usage checklist
 
-Before cloning any site, confirm:
+Before cloning, ask yourself:
+- ✅ Do I own this website?
+- ✅ Do I have written permission?
+- ✅ Am I NOT using this to phish/scam anyone?
+- ✅ Am I respecting copyright and trademarks?
 
-- [ ] ✅ I own this website or have written permission
-- [ ] ✅ I am NOT using this for phishing or fraud
-- [ ] ✅ I respect copyright and trademark laws
-- [ ] ✅ The content is publicly accessible (no login required)
-
-If any checkbox cannot be checked → **do not proceed.**
+If any answer is NO → don't proceed.
 
 ---
 
 ## 🇮🇩 Bahasa Indonesia
 
-### Memulai Cepat
+### Cara penggunaan
 
-#### 1. Instal dependencies
+#### 1. Perintah dasar (di chat atau CLI)
 
 ```bash
-npm install playwright-core
+node scrape_clone.js https://contohwebsite.com
 ```
 
-#### 2. Jalankan cloning
+Atau trigger dari Hermes Agent dengan berkata:
+- *"Salin website https://contohwebsite.com"*
+- *"Buat replika https://contohwebsite.com"*
+
+#### 2. Apa yang dihasilkan
+
+Alat ini menghasilkan:
+- `index.html` — halaman klonaan lengkap dengan semua style tertanam
+- `assets/` — folder berisi gambar, font, dan file CSS yang didownload
+- `scrape_log.txt` — output debug yang menunjukkan apa saja yang diekstrak
+
+#### 3. Langkah demi langkah contoh
+
+Mari kita klona sebuah landing page sederhana:
+
+**Langkah 1:** Buka terminal dan masuk ke folder proyek kamu:
 
 ```bash
+cd /folder-proyek-saya
+```
+
+**Langkah 2:** Jalankan script clone (jika sudah diinstal):
+
+```bash
+# Pertama instal dependencies
+npm install playwright-core
+
+# Lalu jalankan clone
 node scrape_clone.js https://contohwebsite.com --output ./klona-web
 ```
 
-Atau trigger dari chat Hermes Agent dengan berkata:
-
-> *"Salin website https://contohwebsite.com"*
-> *"Buat replika https://contohwebsite.com"*
-
-#### 3. Periksa hasil
+**Langkah 3:** Cek hasilnya:
 
 ```bash
 cd klona-web
 ls -la
-# ├── index.html          — halaman lengkap dengan inline styles
-# └── assets/             — gambar, font, CSS yang didownload
-open index.html           # Buka di browser
+# Kamu harusnya melihat index.html + folder assets
 ```
 
-### Kustomisasi Setelah Cloning
+**Langkah 4:** Buka di browser:
 
-HTML yang dihasilkan menggunakan path relatif, sehingga pengeditan mudah:
+```bash
+open index.html      # Mac
+xdg-open index.html  # Linux
+start index.html     # Windows
+```
 
-| Yang diubah | Mana yang diedit |
-|-------------|-----------------|
-| Konten teks | Langsung di `index.html` |
-| Gambar | Ganti file di `assets/images/` |
-| Warna & font | Modifikasi bagian `<style>` di atas `index.html` |
-| Section layout | Tambah/hapus blok `<section>` di HTML |
+#### 5. Kustomisasi setelah cloning
 
-### Troubleshooting
+Setelah cloning, HTML yang dihasilkan menggunakan path relatif. Untuk menyesuaikan:
+
+- Edit konten teks langsung di `index.html`
+- Ganti gambar di dalam folder `assets/`
+- Ubah warna/font di bagian `<style>` paling atas
+- Tambah/hapus section sesuai kebutuhan
+
+#### 6. Troubleshooting masalah umum
 
 | Masalah | Solusi |
 |---------|--------|
-| Halaman putih/kosong | Aktifkan `waitUntil: "networkidle"` dan scroll untuk memuat konten lazy |
-| Gambar hilang | Gambar sering dimuat secara dinamis — download manual setelah inspeksi |
-| CSS tidak diterapkan | Beberapa situs menggunakan CSS-in-JS — ekstrak aturan lewat DevTools → tab Network |
-| Perlu login | Hanya kloning **halaman publik** — lewati situs yang butuh autentikasi |
-| Terbatas rate | Gunakan `--delay 2000` untuk menambah jeda antar request |
+| Halaman putih/kosong | Situs memuat via JavaScript. Aktifkan `waitUntil: "networkidle"` dan scroll untuk memuat konten lazy |
+| Gambar hilang | Gambar sering dimuat secara dinamis. Gunakan screenshot browser untuk mengidentifikasi dan download manual |
+| CSS hilang | Beberapa situs menggunakan CSS-in-JS (styled-components). Ekstrak dari tab Network DevTools browser |
+| Perlu login | Lewati situs yang butuh autentikasi — kloning hanya halaman publik |
+| Terbatas rate | Tambah jeda antar request: `--delay 2000` (2 detik antara aksi) |
 
-### Checklist Penggunaan Etis
+#### 7. Checklist penggunaan etis
 
-Sebelum cloning website apa pun, konfirmasi:
+Sebelum cloning, tanya dirimu sendiri:
+- ✅ Apakah saya pemilik website ini?
+- ✅ Apakah saya punya izin tertulis?
+- ✅ Apakah saya TIDAK menggunakannya untuk phising/penipuan?
+- ✅ Apakah saya menghormati hak cipta dan merek dagang?
 
-- [ ] ✅ Saya pemilik website ini atau punya izin tertulis
-- [ ] ✅ Saya TIDAK menggunakannya untuk phising atau penipuan
-- [ ] ✅ Saya menghormati hukum hak cipta dan merek dagang
-- [ ] ✅ Konten dapat diakses publik (tidak perlu login)
-
-Jika ada kotak centang yang tidak bisa dicentang → **jangan lanjutkan.**
+Jika ada jawaban "tidak" → jangan lanjutkan.
 
 ---
 
-## Installation for Hermes Agent
+## Installation (Self-hosted)
 
 To use this skill in Hermes Agent:
 
@@ -217,31 +207,25 @@ To use this skill in Hermes Agent:
 git clone https://github.com/iizcm/site-clone.git
 cd site-clone
 
-# 2. Copy skill definition
-mkdir -p ~/.hermes/skills/web3/site-clone
+# 2. Install dependencies
+npm install playwright-core
+
+# 3. Copy the skill file to your .hermes directory
 cp SKILL.md ~/.hermes/skills/web3/site-clone/SKILL.md
+mkdir -p ~/.hermes/skills/web3/site-clone/scripts
 cp scripts/*.js ~/.hermes/skills/web3/site-clone/scripts/
 
-# 3. Restart Hermes Agent
+# 4. Restart Hermes Agent (or run: hermes config set)
 hermes gateway restart
 
-# 4. Now say: "copy website https://example.com"
+# 5. Now say: "copy website https://example.com"
 ```
 
 ---
 
-## Credits
+## Credits & Attribution
 
-Built as part of the **Hermes Agent Skills Community Collection** — helping everyone build better AI agents together.
+Built as part of the **Hermes Agent Skills Community Collection**.
+Original contributor: Community
 
-**Author:** Community-maintained  
-**License:** MIT © 2024  
-**Repository:** [github.com/iizcm/site-clone](https://github.com/iizcm/site-clone)
-
----
-
-<div align="center">
-
-<small>Made with 🖱️ Playwright & ❤️ Community</small>
-
-</div>
+All rights reserved © 2024. Licensed under MIT License.

@@ -1,11 +1,11 @@
 ---
-name: site-clone
-description: "Clone any public website into a faithful HTML/CSS replica using browser scraping, CSS extraction, and visual analysis."
+name: site-clone-skill
+description: "Clone any public website into a faithful HTML/CSS replica using browser scraping, CSS extraction, and visual analysis. Triggered by 'copy website X', 'buat clone X', 'replika website'."
 tags: [web-cloning, html, css]
 version: 1.0.0
 ---
 
-# Site Clone — Replicate Public Websites
+# Site Clone - Skill
 
 Replicate any public website into an HTML/CSS copy. Uses headless browser (Playwright) to capture DOM, extract CSS rules, and download assets.
 
