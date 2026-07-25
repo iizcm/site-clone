@@ -1,14 +1,3 @@
----
-name: site-clone-skill
-description: "Clone any public website into a faithful HTML/CSS replica using browser scraping, CSS extraction, and visual analysis. Triggered by 'copy website X', 'buat clone X', 'replika website'."
-tags: [web-cloning, html, css, scraping, frontend]
-version: 1.0.0
-author: Community (Community-maintained)
-license: MIT
-platforms: [all]
----
-
-<div align="center">
 
 # 🌐 Site Clone - Skill
 
